@@ -82,25 +82,43 @@ class _UserFormViewState extends State<UserFormView> {
 
       if (widget.user != null) {
         await userViewModel.actualizarUsuario(user.id, user);
-        if (mounted && userViewModel.error == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Usuario actualizado exitosamente'),
-              backgroundColor: Colors.green,
-            ),
-          );
-          Navigator.of(context).pop();
+        if (mounted) {
+          if (userViewModel.error == null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Usuario actualizado exitosamente'),
+                backgroundColor: Colors.green,
+              ),
+            );
+            Navigator.of(context).pop();
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Error: ${userViewModel.error}'),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
         }
       } else {
         await userViewModel.crearUsuario(user);
-        if (mounted && userViewModel.error == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Usuario creado exitosamente'),
-              backgroundColor: Colors.green,
-            ),
-          );
-          Navigator.of(context).pop();
+        if (mounted) {
+          if (userViewModel.error == null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Usuario creado exitosamente'),
+                backgroundColor: Colors.green,
+              ),
+            );
+            Navigator.of(context).pop();
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Error: ${userViewModel.error}'),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
         }
       }
     }
@@ -109,16 +127,21 @@ class _UserFormViewState extends State<UserFormView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F3FF),
+      backgroundColor: const Color(0xFFFAF8FF),
       appBar: AppBar(
         title: Text(
           widget.user != null ? 'Editar Usuario' : 'Nuevo Usuario',
-          style: const TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
         ),
-        backgroundColor: const Color(0xFF8A4AF3),
+        backgroundColor: const Color(0xFFB794F6),
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(20),
+          ),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -335,10 +358,10 @@ class _UserFormViewState extends State<UserFormView> {
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF8A4AF3),
+                        backgroundColor: const Color(0xFFB794F6),
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(20),
                         ),
                         elevation: 2,
                       ),
@@ -358,7 +381,7 @@ class _UserFormViewState extends State<UserFormView> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -372,14 +395,14 @@ class _UserFormViewState extends State<UserFormView> {
         children: [
           Row(
             children: [
-              Icon(icon, color: const Color(0xFF8A4AF3), size: 24),
+              Icon(icon, color: const Color(0xFFB794F6), size: 24),
               const SizedBox(width: 8),
               Text(
                 title,
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF8A4AF3),
+                  color: Color(0xFFB794F6),
                 ),
               ),
             ],
@@ -403,7 +426,7 @@ class _UserFormViewState extends State<UserFormView> {
       controller: controller,
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: Icon(icon, color: const Color(0xFF8A4AF3)),
+        prefixIcon: Icon(icon, color: const Color(0xFFB794F6)),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: Colors.grey.shade300),
@@ -414,7 +437,7 @@ class _UserFormViewState extends State<UserFormView> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF8A4AF3), width: 2),
+          borderSide: const BorderSide(color: Color(0xFFB794F6), width: 2),
         ),
         filled: true,
         fillColor: Colors.grey.shade50,

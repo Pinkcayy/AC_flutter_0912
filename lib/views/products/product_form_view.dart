@@ -82,25 +82,43 @@ class _ProductFormViewState extends State<ProductFormView> {
 
       if (widget.product != null) {
         await productViewModel.actualizarProducto(product.id, product);
-        if (mounted && productViewModel.error == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Producto actualizado exitosamente'),
-              backgroundColor: Colors.green,
-            ),
-          );
-          Navigator.of(context).pop();
+        if (mounted) {
+          if (productViewModel.error == null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Producto actualizado exitosamente'),
+                backgroundColor: Colors.green,
+              ),
+            );
+            Navigator.of(context).pop();
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Error: ${productViewModel.error}'),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
         }
       } else {
         await productViewModel.crearProducto(product);
-        if (mounted && productViewModel.error == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Producto creado exitosamente'),
-              backgroundColor: Colors.green,
-            ),
-          );
-          Navigator.of(context).pop();
+        if (mounted) {
+          if (productViewModel.error == null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Producto creado exitosamente'),
+                backgroundColor: Colors.green,
+              ),
+            );
+            Navigator.of(context).pop();
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Error: ${productViewModel.error}'),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
         }
       }
     }
@@ -109,16 +127,21 @@ class _ProductFormViewState extends State<ProductFormView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F3FF),
+      backgroundColor: const Color(0xFFFAF8FF),
       appBar: AppBar(
         title: Text(
           widget.product != null ? 'Editar Producto' : 'Nuevo Producto',
-          style: const TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
         ),
-        backgroundColor: const Color(0xFF8A4AF3),
+        backgroundColor: const Color(0xFFB794F6),
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(20),
+          ),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -312,10 +335,10 @@ class _ProductFormViewState extends State<ProductFormView> {
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF8A4AF3),
+                        backgroundColor: const Color(0xFFB794F6),
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(20),
                         ),
                         elevation: 2,
                       ),
@@ -335,7 +358,7 @@ class _ProductFormViewState extends State<ProductFormView> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -349,14 +372,14 @@ class _ProductFormViewState extends State<ProductFormView> {
         children: [
           Row(
             children: [
-              Icon(icon, color: const Color(0xFF8A4AF3), size: 24),
+              Icon(icon, color: const Color(0xFFB794F6), size: 24),
               const SizedBox(width: 8),
               Text(
                 title,
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF8A4AF3),
+                  color: Color(0xFFB794F6),
                 ),
               ),
             ],
@@ -380,7 +403,7 @@ class _ProductFormViewState extends State<ProductFormView> {
       controller: controller,
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: Icon(icon, color: const Color(0xFF8A4AF3)),
+        prefixIcon: Icon(icon, color: const Color(0xFFB794F6)),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: Colors.grey.shade300),
@@ -391,7 +414,7 @@ class _ProductFormViewState extends State<ProductFormView> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF8A4AF3), width: 2),
+          borderSide: const BorderSide(color: Color(0xFFB794F6), width: 2),
         ),
         filled: true,
         fillColor: Colors.grey.shade50,

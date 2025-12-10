@@ -13,12 +13,17 @@ class ProductDetailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F3FF),
+      backgroundColor: const Color(0xFFFAF8FF),
       appBar: AppBar(
-        title: const Text('Detalle del Producto'),
-        backgroundColor: const Color(0xFF8A4AF3),
+        title: const Text('Detalle del Producto', style: TextStyle(fontSize: 20)),
+        backgroundColor: const Color(0xFFB794F6),
         foregroundColor: Colors.white,
         elevation: 0,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(20),
+          ),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -61,7 +66,7 @@ class ProductDetailView extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF8A4AF3),
+                    color: Color(0xFFB794F6),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -71,7 +76,7 @@ class ProductDetailView extends StatelessWidget {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFA41B),
+                    color: const Color(0xFFFFC8A3),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -100,13 +105,13 @@ class ProductDetailView extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(16),
               ),
               child: Row(
                 children: [
                   const Icon(
                     Icons.category,
-                    color: Color(0xFF8A4AF3),
+                    color: Color(0xFFB794F6),
                   ),
                   const SizedBox(width: 8),
                   Text(
@@ -133,7 +138,7 @@ class ProductDetailView extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(16),
               ),
               child: Text(
                 product.description,
@@ -153,10 +158,10 @@ class ProductDetailView extends StatelessWidget {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF8A4AF3),
+                  backgroundColor: const Color(0xFFB794F6),
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                 ),
                 child: const Text(

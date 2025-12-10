@@ -30,9 +30,15 @@ class _MainViewState extends State<MainView> {
             _currentIndex = index;
           });
         },
-        selectedItemColor: const Color(0xFF8A4AF3),
-        unselectedItemColor: Colors.grey,
+        selectedItemColor: const Color(0xFFB794F6),
+        unselectedItemColor: Colors.grey.shade400,
         backgroundColor: Colors.white,
+        elevation: 8,
+        type: BottomNavigationBarType.fixed,
+        selectedLabelStyle: const TextStyle(
+          fontWeight: FontWeight.w600,
+          fontSize: 12,
+        ),
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.shopping_bag),

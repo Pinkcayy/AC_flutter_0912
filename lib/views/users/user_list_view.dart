@@ -23,23 +23,28 @@ class _UserListViewState extends State<UserListView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F3FF),
+      backgroundColor: const Color(0xFFFAF8FF),
       appBar: AppBar(
         title: const Text(
           'Usuarios',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
         ),
-        backgroundColor: const Color(0xFF8A4AF3),
+        backgroundColor: const Color(0xFFB794F6),
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(20),
+          ),
+        ),
       ),
       body: Consumer<UserViewModel>(
         builder: (context, userViewModel, _) {
           if (userViewModel.cargando) {
             return const Center(
               child: CircularProgressIndicator(
-                color: Color(0xFF8A4AF3),
+                color: Color(0xFFB794F6),
               ),
             );
           }
@@ -89,7 +94,7 @@ class _UserListViewState extends State<UserListView> {
                       icon: const Icon(Icons.refresh),
                       label: const Text('Reintentar'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF8A4AF3),
+                        backgroundColor: const Color(0xFFB794F6),
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 24,
@@ -139,7 +144,7 @@ class _UserListViewState extends State<UserListView> {
 
           return RefreshIndicator(
             onRefresh: () => userViewModel.fetchUsuarios(),
-            color: const Color(0xFF8A4AF3),
+            color: const Color(0xFFB794F6),
             child: ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: userViewModel.usuarios.length,
@@ -159,7 +164,7 @@ class _UserListViewState extends State<UserListView> {
             ),
           );
         },
-        backgroundColor: const Color(0xFFFFA41B),
+        backgroundColor: const Color(0xFFFFC8A3),
         icon: const Icon(Icons.add, color: Colors.white),
         label: const Text(
           'Nuevo',
@@ -181,7 +186,7 @@ class _UserListViewState extends State<UserListView> {
       margin: const EdgeInsets.only(bottom: 16),
       elevation: 2,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: InkWell(
         onTap: () {
@@ -191,7 +196,7 @@ class _UserListViewState extends State<UserListView> {
             ),
           );
         },
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -204,7 +209,7 @@ class _UserListViewState extends State<UserListView> {
                     height: 60,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF8A4AF3), Color(0xFF6B2DD8)],
+                        colors: [Color(0xFFB794F6), Color(0xFFD4B5F9)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -283,10 +288,10 @@ class _UserListViewState extends State<UserListView> {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFF8A4AF3).withOpacity(0.1),
+            color: const Color(0xFFB794F6).withOpacity(0.15),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, size: 18, color: const Color(0xFF8A4AF3)),
+          child: Icon(icon, size: 18, color: const Color(0xFFB794F6)),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -308,7 +313,7 @@ class _UserListViewState extends State<UserListView> {
       context: context,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(20),
         ),
         title: const Row(
           children: [
@@ -324,15 +329,26 @@ class _UserListViewState extends State<UserListView> {
             child: const Text('Cancelar'),
           ),
           ElevatedButton(
-            onPressed: () {
-              viewModel.eliminarUsuario(user.id);
+            onPressed: () async {
               Navigator.of(context).pop();
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Usuario eliminado exitosamente'),
-                  backgroundColor: Colors.green,
-                ),
-              );
+              await viewModel.eliminarUsuario(user.id);
+              if (mounted) {
+                if (viewModel.error == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Usuario eliminado exitosamente'),
+                      backgroundColor: Colors.green,
+                    ),
+                  );
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Error: ${viewModel.error}'),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                }
+              }
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.red,

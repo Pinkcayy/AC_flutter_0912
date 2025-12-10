@@ -47,7 +47,7 @@ class _CartFormViewState extends State<CartFormView> {
       context: context,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(20),
         ),
         title: const Text('Agregar Producto'),
         content: Column(
@@ -99,7 +99,7 @@ class _CartFormViewState extends State<CartFormView> {
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF8A4AF3),
+              backgroundColor: const Color(0xFFB794F6),
               foregroundColor: Colors.white,
             ),
             child: const Text('Agregar'),
@@ -128,25 +128,43 @@ class _CartFormViewState extends State<CartFormView> {
 
       if (widget.cart != null) {
         await cartViewModel.actualizarCart(cart.id, cart);
-        if (mounted && cartViewModel.error == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Carrito actualizado exitosamente'),
-              backgroundColor: Colors.green,
-            ),
-          );
-          Navigator.of(context).pop();
+        if (mounted) {
+          if (cartViewModel.error == null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Carrito actualizado exitosamente'),
+                backgroundColor: Colors.green,
+              ),
+            );
+            Navigator.of(context).pop();
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Error: ${cartViewModel.error}'),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
         }
       } else {
         await cartViewModel.crearCart(cart);
-        if (mounted && cartViewModel.error == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Carrito creado exitosamente'),
-              backgroundColor: Colors.green,
-            ),
-          );
-          Navigator.of(context).pop();
+        if (mounted) {
+          if (cartViewModel.error == null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Carrito creado exitosamente'),
+                backgroundColor: Colors.green,
+              ),
+            );
+            Navigator.of(context).pop();
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Error: ${cartViewModel.error}'),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
         }
       }
     }
@@ -155,16 +173,21 @@ class _CartFormViewState extends State<CartFormView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F3FF),
+      backgroundColor: const Color(0xFFFAF8FF),
       appBar: AppBar(
         title: Text(
           widget.cart != null ? 'Editar Carrito' : 'Nuevo Carrito',
-          style: const TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
         ),
-        backgroundColor: const Color(0xFF8A4AF3),
+        backgroundColor: const Color(0xFFB794F6),
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(20),
+          ),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -211,7 +234,7 @@ class _CartFormViewState extends State<CartFormView> {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.05),
@@ -230,7 +253,7 @@ class _CartFormViewState extends State<CartFormView> {
                           children: [
                             const Icon(
                               Icons.shopping_bag,
-                              color: Color(0xFF8A4AF3),
+                              color: Color(0xFFB794F6),
                               size: 24,
                             ),
                             const SizedBox(width: 8),
@@ -239,7 +262,7 @@ class _CartFormViewState extends State<CartFormView> {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF8A4AF3),
+                                color: Color(0xFFB794F6),
                               ),
                             ),
                           ],
@@ -249,10 +272,10 @@ class _CartFormViewState extends State<CartFormView> {
                           icon: const Icon(Icons.add),
                           label: const Text('Agregar'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF8A4AF3),
+                            backgroundColor: const Color(0xFFB794F6),
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(16),
                             ),
                           ),
                         ),
@@ -264,7 +287,7 @@ class _CartFormViewState extends State<CartFormView> {
                         padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
                           color: Colors.grey.shade50,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                         child: Center(
                           child: Column(
@@ -300,18 +323,18 @@ class _CartFormViewState extends State<CartFormView> {
                         return Card(
                           margin: const EdgeInsets.only(bottom: 8),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(16),
                           ),
                           child: ListTile(
                             leading: Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF8A4AF3).withOpacity(0.1),
+                                color: const Color(0xFFB794F6).withOpacity(0.15),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: const Icon(
                                 Icons.inventory_2,
-                                color: Color(0xFF8A4AF3),
+                                color: Color(0xFFB794F6),
                               ),
                             ),
                             title: Text(
@@ -338,7 +361,7 @@ class _CartFormViewState extends State<CartFormView> {
                       margin: const EdgeInsets.only(bottom: 16),
                       decoration: BoxDecoration(
                         color: Colors.red.shade50,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: Colors.red.shade200),
                       ),
                       child: Row(
@@ -388,10 +411,10 @@ class _CartFormViewState extends State<CartFormView> {
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF8A4AF3),
+                        backgroundColor: const Color(0xFFB794F6),
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(20),
                         ),
                         elevation: 2,
                       ),
@@ -411,7 +434,7 @@ class _CartFormViewState extends State<CartFormView> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -425,14 +448,14 @@ class _CartFormViewState extends State<CartFormView> {
         children: [
           Row(
             children: [
-              Icon(icon, color: const Color(0xFF8A4AF3), size: 24),
+              Icon(icon, color: const Color(0xFFB794F6), size: 24),
               const SizedBox(width: 8),
               Text(
                 title,
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF8A4AF3),
+                  color: Color(0xFFB794F6),
                 ),
               ),
             ],
@@ -455,18 +478,18 @@ class _CartFormViewState extends State<CartFormView> {
       controller: controller,
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: Icon(icon, color: const Color(0xFF8A4AF3)),
+        prefixIcon: Icon(icon, color: const Color(0xFFB794F6)),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(color: Colors.grey.shade300),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(color: Colors.grey.shade300),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF8A4AF3), width: 2),
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: Color(0xFFB794F6), width: 2),
         ),
         filled: true,
         fillColor: Colors.grey.shade50,

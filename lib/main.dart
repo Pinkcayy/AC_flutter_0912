@@ -24,13 +24,20 @@ class MyApp extends StatelessWidget {
         title: 'Fake Store App',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF8A4AF3),
-            primary: const Color(0xFF8A4AF3),
-            secondary: const Color(0xFFFFA41B),
+          colorScheme: ColorScheme.light(
+            primary: const Color(0xFFB794F6),
+            secondary: const Color(0xFFFFC8A3),
+            surface: const Color(0xFFFAF8FF),
           ),
-          scaffoldBackgroundColor: const Color(0xFFF5F3FF),
+          scaffoldBackgroundColor: const Color(0xFFFAF8FF),
           useMaterial3: true,
+          cardTheme: CardThemeData(
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            color: Colors.white,
+          ),
         ),
         home: const MainView(),
       ),

@@ -36,7 +36,15 @@ class UserViewModel extends ChangeNotifier {
 
     try {
       await _userService.createUser(user);
-      await fetchUsuarios();
+      _cargando = false;
+      _error = null;
+      notifyListeners();
+      // Recargar usuarios en segundo plano
+      try {
+        await fetchUsuarios();
+      } catch (e) {
+        // Si falla la recarga, no afecta la operación exitosa
+      }
     } catch (e) {
       _error = e.toString();
       _cargando = false;
@@ -51,7 +59,15 @@ class UserViewModel extends ChangeNotifier {
 
     try {
       await _userService.updateUser(id, user);
-      await fetchUsuarios();
+      _cargando = false;
+      _error = null;
+      notifyListeners();
+      // Recargar usuarios en segundo plano
+      try {
+        await fetchUsuarios();
+      } catch (e) {
+        // Si falla la recarga, no afecta la operación exitosa
+      }
     } catch (e) {
       _error = e.toString();
       _cargando = false;
@@ -66,7 +82,15 @@ class UserViewModel extends ChangeNotifier {
 
     try {
       await _userService.deleteUser(id);
-      await fetchUsuarios();
+      _cargando = false;
+      _error = null;
+      notifyListeners();
+      // Recargar usuarios en segundo plano
+      try {
+        await fetchUsuarios();
+      } catch (e) {
+        // Si falla la recarga, no afecta la operación exitosa
+      }
     } catch (e) {
       _error = e.toString();
       _cargando = false;

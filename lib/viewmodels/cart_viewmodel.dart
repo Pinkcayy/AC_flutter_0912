@@ -36,7 +36,15 @@ class CartViewModel extends ChangeNotifier {
 
     try {
       await _cartService.createCart(cart);
-      await fetchCarts();
+      _cargando = false;
+      _error = null;
+      notifyListeners();
+      // Recargar carritos en segundo plano
+      try {
+        await fetchCarts();
+      } catch (e) {
+        // Si falla la recarga, no afecta la operación exitosa
+      }
     } catch (e) {
       _error = e.toString();
       _cargando = false;
@@ -51,7 +59,15 @@ class CartViewModel extends ChangeNotifier {
 
     try {
       await _cartService.updateCart(id, cart);
-      await fetchCarts();
+      _cargando = false;
+      _error = null;
+      notifyListeners();
+      // Recargar carritos en segundo plano
+      try {
+        await fetchCarts();
+      } catch (e) {
+        // Si falla la recarga, no afecta la operación exitosa
+      }
     } catch (e) {
       _error = e.toString();
       _cargando = false;
@@ -66,7 +82,15 @@ class CartViewModel extends ChangeNotifier {
 
     try {
       await _cartService.deleteCart(id);
-      await fetchCarts();
+      _cargando = false;
+      _error = null;
+      notifyListeners();
+      // Recargar carritos en segundo plano
+      try {
+        await fetchCarts();
+      } catch (e) {
+        // Si falla la recarga, no afecta la operación exitosa
+      }
     } catch (e) {
       _error = e.toString();
       _cargando = false;

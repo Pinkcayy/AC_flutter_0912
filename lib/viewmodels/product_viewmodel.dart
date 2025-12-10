@@ -36,7 +36,15 @@ class ProductViewModel extends ChangeNotifier {
 
     try {
       await _productService.createProduct(product);
-      await fetchProductos();
+      _cargando = false;
+      _error = null;
+      notifyListeners();
+      // Recargar productos en segundo plano
+      try {
+        await fetchProductos();
+      } catch (e) {
+        // Si falla la recarga, no afecta la operación exitosa
+      }
     } catch (e) {
       _error = e.toString();
       _cargando = false;
@@ -51,7 +59,15 @@ class ProductViewModel extends ChangeNotifier {
 
     try {
       await _productService.updateProduct(id, product);
-      await fetchProductos();
+      _cargando = false;
+      _error = null;
+      notifyListeners();
+      // Recargar productos en segundo plano
+      try {
+        await fetchProductos();
+      } catch (e) {
+        // Si falla la recarga, no afecta la operación exitosa
+      }
     } catch (e) {
       _error = e.toString();
       _cargando = false;
@@ -66,7 +82,15 @@ class ProductViewModel extends ChangeNotifier {
 
     try {
       await _productService.deleteProduct(id);
-      await fetchProductos();
+      _cargando = false;
+      _error = null;
+      notifyListeners();
+      // Recargar productos en segundo plano
+      try {
+        await fetchProductos();
+      } catch (e) {
+        // Si falla la recarga, no afecta la operación exitosa
+      }
     } catch (e) {
       _error = e.toString();
       _cargando = false;
